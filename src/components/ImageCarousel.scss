@@ -1,69 +1,138 @@
+@import "../styles/variables";
+
 .carousel {
-  position: relative;
-  max-width: 700px;
+  width: 100%;
+  max-width: 850px;
   margin: 0 auto;
 
-  img {
+  .carousel-image-container {
+    position: relative;
     width: 100%;
-    object-fit: contain;
+    height: 260px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f5f8fc;
+    border: 1px solid #edf1f7;
+    border-radius: 18px;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      position: absolute;
+      inset: 0;
+    }
   }
 
   .arrow {
     position: absolute;
-    top: 45%;
+    z-index: 2;
+    top: 50%;
     transform: translateY(-50%);
-    background: none;
-    color: #0077ff;
-    border: none;
-    font-size: 2.5rem;
-    padding: 0.4rem 0.8rem;
-    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid rgba(255, 255, 255, 0.5);
     border-radius: 50%;
 
-    &:hover {}
+    background: rgba(0, 119, 255, 0.85);
+    color: white;
+
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+
+    transition:
+      background 0.2s ease,
+      transform 0.2s ease;
+
+    &:hover {
+      background: #005fcc;
+    }
+
+    &:focus-visible {
+      outline: 3px solid #80bdff;
+      outline-offset: 3px;
+    }
   }
 
   .left {
-    left: -2.5rem;
+    left: 12px;
   }
 
   .right {
-    right: -2.5rem;
+    right: 12px;
+  }
+
+  .image-counter {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+
+    background: rgba(0, 0, 0, 0.65);
+    color: white;
+
+    padding: 0.4rem 0.75rem;
+    border-radius: 20px;
+
+    font-size: 0.75rem;
+    font-weight: 600;
   }
 
   .dots {
     display: flex;
     justify-content: center;
+    align-items: center;
     gap: 0.5rem;
-    margin-top: 0.5rem;
+    margin-top: 1.2rem;
 
     .dot {
-      width: 10px;
-      height: 10px;
-      background: #ccc;
-      border-radius: 50%;
+      width: 9px;
+      height: 9px;
+      padding: 0;
+      border: none;
+      border-radius: 20px;
+      background: #d5dce5;
       cursor: pointer;
 
+      transition:
+        width 0.25s ease,
+        background 0.25s ease;
+
       &.active {
-        background: #0077ff;
+        width: 28px;
+        background: $primary-color;
       }
     }
   }
-}
 
+  @media (min-width: 768px) {
 
-@media (min-width:768px) {
-  .carousel {
+    .carousel-image-container {
+      height: 450px;
+    }
+
     .arrow {
-      font-size: 3rem;
+      width: 48px;
+      height: 48px;
+      font-size: 2.3rem;
     }
 
     .left {
-      left: -3rem;
+      left: 20px;
     }
 
     .right {
-      right: -3rem;
+      right: 20px;
     }
   }
 }
